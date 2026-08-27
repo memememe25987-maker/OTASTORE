@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OTA STORE</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    min-height:100vh;
+    font-family:Arial,Tahoma,sans-serif;
+    background:
+        radial-gradient(circle at top left,#0b3d27 0%,transparent 35%),
+        radial-gradient(circle at bottom right,#06331f 0%,transparent 35%),
+        #050b08;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.app{
+    width:100%;
+    max-width:430px;
+    min-height:700px;
+    background:rgba(7,18,13,.96);
+    border:1px solid #16452e;
+    border-radius:25px;
+    padding:30px 22px;
+    position:relative;
+    overflow:hidden;
+    box-shadow:
+        0 0 40px rgba(0,255,130,.08),
+        inset 0 0 30px rgba(0,255,130,.02);
+}
+
+.glow{
+    position:absolute;
+    width:220px;
+    height:220px;
+    background:#00ff88;
+    filter:blur(120px);
+    opacity:.08;
+    top:-100px;
+    left:-100px;
+    pointer-events:none;
+}
+
+.logo{
+    text-align:center;
+    margin-top:30px;
+    margin-bottom:45px;
+}
+
+.logo h1{
+    font-size:30px;
+    letter-spacing:2px;
+}
+
+.logo p{
+    margin-top:9px;
+    color:#00e878;
+    font-size:11px;
+    letter-spacing:4px;
+}
+
+.tabs{
+    display:flex;
+    gap:7px;
+    background:#09140f;
+    padding:5px;
+    border-radius:14px;
+    margin-bottom:25px;
+}
+
+.tabs button{
+    flex:1;
+    border:none;
+    padding:12px;
+    border-radius:10px;
+    background:transparent;
+    color:#718078;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.tabs button.active{
+    background:#123322;
+    color:#00ef82;
+}
+
+.form{
+    display:none;
+}
+
+.form.active{
+    display:block;
+}
+
+.field{
+    margin-bottom:16px;
+}
+
+label{
+    display:block;
+    color:#a8b5ad;
+    font-size:13px;
+    margin-bottom:8px;
+}
+
+input{
+    width:100%;
+    padding:14px;
+    border-radius:12px;
+    border:1px solid #1c3d2c;
+    background:#08110d;
+    color:white;
+    outline:none;
+    font-size:15px;
+}
+
+input:focus{
+    border-color:#00df78;
+    box-shadow:0 0 0 3px rgba(0,223,120,.08);
+}
+
+.phone{
+    display:flex;
+    gap:8px;
+}
+
+.phone select{
+    width:82px;
+    border:1px solid #1c3d2c;
+    border-radius:12px;
+    background:#08110d;
+    color:white;
+    padding:0 7px;
+}
+
+.phone input{
+    flex:1;
+    direction:ltr;
+}
+
+.main-btn{
+    width:100%;
+    padding:15px;
+    border:0;
+    border-radius:12px;
+    background:#00dc76;
+    color:#031109;
+    font-size:15px;
+    font-weight:bold;
+    cursor:pointer;
+    margin-top:5px;
+}
+
+.main-btn:hover{
+    background:#00f589;
+}
+
+.main-btn:disabled{
+    opacity:.55;
+    cursor:not-allowed;
+}
+
+.forgot{
+    text-align:left;
+    margin-top:12px;
+}
+
+.forgot button{
+    border:0;
+    background:none;
+    color:#00d978;
+    cursor:pointer;
+    font-size:12px;
+}
+
+.message{
+    text-align:center;
+    min-height:20px;
+    margin-top:13px;
+    font-size:13px;
+    line-height:1.5;
+}
+
+.success{
+    color:#00ec7e;
+}
+
+.error{
+    color:#ff6472;
+}
+
+.footer{
+    position:absolute;
+    bottom:17px;
+    left:0;
+    right:0;
+    text-align:center;
+    color:#3d5147;
+    font-size:11px;
+}
+
+.hidden{
+    display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<div class="glow"></div>
+
+<div class="logo">
+    <h1>WELCOME TO OTA STORE</h1>
+    <p>SECURE CUSTOMER PORTAL</p>
+</div>
+
+<div class="tabs">
+
+    <button
+        id="loginTab"
+        class="active"
+        onclick="showForm('login')">
+        تسجيل الدخول
+    </button>
+
+    <button
+        id="registerTab"
+        onclick="showForm('register')">
+        إنشاء حساب
+    </button>
+
+</div>
+
+
+<!-- =========================
+     LOGIN
+========================= -->
+
+<section id="loginForm" class="form active">
+
+    <div class="field">
+
+        <label>Username</label>
+
+        <input
+            id="loginUsername"
+            type="text"
+            autocomplete="username"
+            placeholder="أدخل اسم المستخدم">
+
+    </div>
+
+    <div class="field">
+
+        <label>Password</label>
+
+        <input
+            id="loginPassword"
+            type="password"
+            autocomplete="current-password"
+            placeholder="أدخل كلمة المرور">
+
+    </div>
+
+    <button
+        id="loginButton"
+        class="main-btn"
+        onclick="login()">
+
+        تسجيل الدخول
+
+    </button>
+
+    <div class="forgot">
+
+        <button onclick="forgotPassword()">
+            نسيت كلمة المرور؟
+        </button>
+
+    </div>
+
+    <div
+        id="loginMessage"
+        class="message">
+    </div>
+
+</section>
+
+
+<!-- =========================
+     REGISTER
+========================= -->
+
+<section id="registerForm" class="form">
+
+    <div class="field">
+
+        <label>Username</label>
+
+        <input
+            id="regUsername"
+            type="text"
+            autocomplete="username"
+            placeholder="اختر اسم مستخدم">
+
+    </div>
+
+
+    <div class="field">
+
+        <label>Password</label>
+
+        <input
+            id="regPassword"
+            type="password"
+            autocomplete="new-password"
+            placeholder="كلمة المرور">
+
+    </div>
+
+
+    <div class="field">
+
+        <label>Confirm Password</label>
+
+        <input
+            id="regConfirm"
+            type="password"
+            autocomplete="new-password"
+            placeholder="تأكيد كلمة المرور">
+
+    </div>
+
+
+    <div class="field">
+
+        <label>رقم الهاتف</label>
+
+        <div class="phone">
+
+            <select id="countryCode">
+
+                <option value="+963">
+                    +963
+                </option>
+
+            </select>
+
+            <input
+                id="regPhone"
+                type="tel"
+                inputmode="numeric"
+                placeholder="رقم الهاتف">
+
+        </div>
+
+    </div>
+
+
+    <div class="field">
+
+        <label>Email</label>
+
+        <input
+            id="regEmail"
+            type="email"
+            autocomplete="email"
+            placeholder="أدخل بريدك الإلكتروني">
+
+    </div>
+
+
+    <button
+        id="registerButton"
+        class="main-btn"
+        onclick="registerAccount()">
+
+        إنشاء الحساب
+
+    </button>
+
+
+    <div
+        id="registerMessage"
+        class="message">
+    </div>
+
+</section>
+
+
+<div class="footer">
+    OTA STORE • Customer Portal
+</div>
+
+</div>
+
+
+<script type="module">
+
+import {
+    initializeApp
+} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
+
+import {
+    getAuth,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    sendPasswordResetEmail
+} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
+
+import {
+    getFirestore,
+    collection,
+    query,
+    where,
+    getDocs,
+    doc,
+    setDoc
+} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
+
+
+/* =========================
+   FIREBASE
+========================= */
+
+const firebaseConfig = {
+    apiKey: "AIzaSyBVZrUawOF4ZDAtfJBiPqSwW5vDY_-8Izc",
+    authDomain: "ota-store-5feae.firebaseapp.com",
+    projectId: "ota-store-5feae",
+    storageBucket: "ota-store-5feae.firebasestorage.app",
+    messagingSenderId: "456328995437",
+    appId: "1:456328995437:web:fe8496bf573ac6be5d5564",
+    measurementId: "G-X1GQTSRQSZ"
+};
+
+
+const firebaseApp = initializeApp(firebaseConfig);
+
+const auth = getAuth(firebaseApp);
+
+const db = getFirestore(firebaseApp);
+
+
+/* =========================
+   HTML FUNCTIONS
+========================= */
+
+window.showForm = showForm;
+window.registerAccount = registerAccount;
+window.login = login;
+window.forgotPassword = forgotPassword;
+
+
+/* =========================
+   MESSAGE
+========================= */
+
+function showMessage(element,text,type){
+
+    element.className = "message " + type;
+
+    element.textContent = text;
+}
+
+
+/* =========================
+   FORM SWITCH
+========================= */
+
+function showForm(type){
+
+    document
+        .getElementById("loginForm")
+        .classList.toggle("active",type === "login");
+
+    document
+        .getElementById("registerForm")
+        .classList.toggle("active",type === "register");
+
+    document
+        .getElementById("loginTab")
+        .classList.toggle("active",type === "login");
+
+    document
+        .getElementById("registerTab")
+        .classList.toggle("active",type === "register");
+}
+
+
+/* =========================
+   ERROR
+========================= */
+
+function firebaseError(error){
+
+    console.error("🔥 FIREBASE ERROR:",error);
+
+    const code = error?.code || "";
+
+    if(code === "auth/email-already-in-use")
+        return "هذا البريد مستخدم بالفعل.";
+
+    if(code === "auth/invalid-email")
+        return "البريد الإلكتروني غير صحيح.";
+
+    if(code === "auth/weak-password")
+        return "كلمة المرور يجب أن تكون 6 أحرف على الأقل.";
+
+    if(code === "auth/network-request-failed")
+        return "مشكلة في الاتصال بالإنترنت.";
+
+    if(code === "auth/operation-not-allowed")
+        return "Email/Password غير مفعّل في Firebase Authentication.";
+
+    if(code === "auth/invalid-api-key")
+        return "Firebase API Key غير صحيح.";
+
+    if(code === "auth/invalid-credential")
+        return "بيانات الدخول غير صحيحة.";
+
+    if(code === "permission-denied")
+        return "Firestore رفض العملية بسبب Rules.";
+
+    return (
+        "Firebase Error: " +
+        (error?.code || error?.message || "Unknown")
+    );
+}
+
+
+/* =========================
+   TIMEOUT
+========================= */
+
+function withTimeout(promise,seconds=10){
+
+    return Promise.race([
+
+        promise,
+
+        new Promise((_,reject)=>{
+
+            setTimeout(()=>{
+
+                reject(
+                    new Error(
+                        "TIMEOUT: Firebase did not respond within " +
+                        seconds +
+                        " seconds."
+                    )
+                );
+
+            },seconds * 1000);
+
+        })
+
+    ]);
+
+}
+
+
+/* =========================
+   CHECK USERNAME
+========================= */
+
+async function usernameExists(username){
+
+    const usersRef =
+        collection(db,"users");
+
+    const q =
+        query(
+            usersRef,
+            where(
+                "username",
+                "==",
+                username
+            )
+        );
+
+    const snapshot =
+        await withTimeout(
+            getDocs(q)
+        );
+
+    return !snapshot.empty;
+}
+
+
+/* =========================
+   REGISTER
+========================= */
+
+async function registerAccount(){
+
+    const username =
+        document
+        .getElementById("regUsername")
+        .value
+        .trim();
+
+    const password =
+        document
+        .getElementById("regPassword")
+        .value;
+
+    const confirm =
+        document
+        .getElementById("regConfirm")
+        .value;
+
+    const phone =
+        document
+        .getElementById("regPhone")
+        .value
+        .trim();
+
+    const countryCode =
+        document
+        .getElementById("countryCode")
+        .value;
+
+    const email =
+        document
+        .getElementById("regEmail")
+        .value
+        .trim();
+
+    const message =
+        document
+        .getElementById("registerMessage");
+
+    const button =
+        document
+        .getElementById("registerButton");
+
+
+    /* VALIDATION */
+
+    if(
+        !username ||
+        !password ||
+        !confirm ||
+        !phone ||
+        !email
+    ){
+
+        showMessage(
+            message,
+            "يرجى تعبئة جميع الحقول.",
+            "error"
+        );
+
+        return;
+    }
+
+
+    if(password !== confirm){
+
+        showMessage(
+            message,
+            "كلمتا المرور غير متطابقتين.",
+            "error"
+        );
+
+        return;
+    }
+
+
+    if(password.length < 6){
+
+        showMessage(
+            message,
+            "كلمة المرور يجب أن تكون 6 أحرف على الأقل.",
+            "error"
+        );
+
+        return;
+    }
+
+
+    if(!/^[0-9]+$/.test(phone)){
+
+        showMessage(
+            message,
+            "رقم الهاتف يجب أن يحتوي على أرقام فقط.",
+            "error"
+        );
+
+        return;
+    }
+
+
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+
+        showMessage(
+            message,
+            "البريد الإلكتروني غير صحيح.",
+            "error"
+        );
+
+        return;
+    }
+
+
+    button.disabled = true;
+
+    try{
+
+        /* STEP 1 */
+
+        button.textContent =
+            "جاري التحقق من Username...";
+
+
+        const exists =
+            await usernameExists(
+                username
+            );
+
+
+        if(exists){
+
+            showMessage(
+                message,
+                "اسم المستخدم مستخدم بالفعل.",
+                "error"
+            );
+
+            button.disabled = false;
+
+            button.textContent =
+                "إنشاء الحساب";
+
+            return;
+        }
+
+
+        /* STEP 2 */
+
+        button.textContent =
+            "جاري إنشاء حساب Firebase...";
+
+
+        const credential =
+            await withTimeout(
+                createUserWithEmailAndPassword(
+                    auth,
+                    email,
+                    password
+                )
+            );
+
+
+        const user =
+            credential.user;
+
+
+        console.log(
+            "🔥 AUTH ACCOUNT CREATED:",
+            user.uid
+        );
+
+
+        /* STEP 3 */
+
+        button.textContent =
+            "جاري حفظ بيانات المستخدم...";
+
+
+        const userData = {
+
+            uid:
+                user.uid,
+
+            username:
+                username,
+
+            email:
+                email,
+
+            phone:
+                countryCode + phone,
+
+            role:
+                "customer",
+
+            balance:
+                0,
+
+            verified:
+                false,
+
+            createdAt:
+                new Date().toISOString()
+
+        };
+
+
+        await withTimeout(
+            setDoc(
+                doc(
+                    db,
+                    "users",
+                    user.uid
+                ),
+                userData
+            )
+        );
+
+
+        /* SUCCESS */
+
+        button.textContent =
+            "تم إنشاء الحساب ✓";
+
+        showMessage(
+            message,
+            "🎉 تم إنشاء الحساب وحفظه في Firestore بنجاح!",
+            "success"
+        );
+
+
+        console.log(
+            "🔥 FIRESTORE USER CREATED:",
+            user.uid
+        );
+
+
+        /* CLEAR */
+
+        document
+            .getElementById("regUsername")
+            .value = "";
+
+        document
+            .getElementById("regPassword")
+            .value = "";
+
+        document
+            .getElementById("regConfirm")
+            .value = "";
+
+        document
+            .getElementById("regPhone")
+            .value = "";
+
+        document
+            .getElementById("regEmail")
+            .value = "";
+
+
+    }catch(error){
+
+        console.error(
+            "🔥 REGISTRATION FAILED:",
+            error
+        );
+
+        showMessage(
+            message,
+            firebaseError(error),
+            "error"
+        );
+
+        button.textContent =
+            "إنشاء الحساب";
+
+    }
+
+
+    button.disabled = false;
+}
+
+
+/* =========================
+   LOGIN
+========================= */
+
+async function login(){
+
+    const username =
+        document
+        .getElementById("loginUsername")
+        .value
+        .trim();
+
+    const password =
+        document
+        .getElementById("loginPassword")
+        .value;
+
+    const message =
+        document
+        .getElementById("loginMessage");
+
+    const button =
+        document
+        .getElementById("loginButton");
+
+
+    if(!username || !password){
+
+        showMessage(
+            message,
+            "أدخل Username و Password.",
+            "error"
+        );
+
+        return;
+    }
+
+
+    button.disabled = true;
+
+    button.textContent =
+        "جاري تسجيل الدخول...";
+
+
+    try{
+
+        const usersRef =
+            collection(db,"users");
+
+        const q =
+            query(
+                usersRef,
+                where(
+                    "username",
+                    "==",
+                    username
+                )
+            );
+
+
+        const snapshot =
+            await withTimeout(
+                getDocs(q)
+            );
+
+
+        if(snapshot.empty){
+
+            showMessage(
+                message,
+                "اسم المستخدم غير موجود.",
+                "error"
+            );
+
+            return;
+        }
+
+
+        const userData =
+            snapshot.docs[0].data();
+
+
+        await withTimeout(
+            signInWithEmailAndPassword(
+                auth,
+                userData.email,
+                password
+            )
+        );
+
+
+        showMessage(
+            message,
+            "🎉 تم تسجيل الدخول بنجاح!",
+            "success"
+        );
+
+
+        console.log(
+            "🔥 LOGGED IN:",
+            userData
+        );
+
+
+    }catch(error){
+
+        showMessage(
+            message,
+            firebaseError(error),
+            "error"
+        );
+
+    }
+
+
+    button.disabled = false;
+
+    button.textContent =
+        "تسجيل الدخول";
+}
+
+
+/* =========================
+   FORGOT PASSWORD
+========================= */
+
+async function forgotPassword(){
+
+    const email =
+        prompt(
+            "أدخل بريدك الإلكتروني:"
+        );
+
+
+    if(!email)
+        return;
+
+
+    try{
+
+        await withTimeout(
+            sendPasswordResetEmail(
+                auth,
+                email
+            )
+        );
+
+
+        alert(
+            "تم إرسال رابط إعادة تعيين كلمة المرور."
+        );
+
+
+    }catch(error){
+
+        alert(
+            firebaseError(error)
+        );
+
+    }
+
+}
+
+
+console.log(
+    "🔥 OTA STORE FIREBASE READY"
+);
+
+</script>
+
+</body>
+</html>
